@@ -26,7 +26,10 @@ const config: CapacitorConfig = {
     errorPath: 'sin-conexion.html'
   },
   android: {
-    allowMixedContent: false
+    allowMixedContent: false,
+    // Seguridad: nadie puede inspeccionar la plataforma dentro de la app
+    // desde un computador (chrome://inspect), ni leer la sesión guardada.
+    webContentsDebuggingEnabled: false
   },
   plugins: {
     // Pantalla de inicio con el logo mientras abre la plataforma.

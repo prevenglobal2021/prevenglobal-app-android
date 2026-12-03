@@ -36,6 +36,10 @@ android {
     buildTypes {
         debug {
             if (hayFirma) signingConfig signingConfigs.prevenglobal
+            // Seguridad: aunque se compila como "debug" (instalación directa),
+            // la app NO queda abierta a depuración. Así nadie con un cable USB
+            // puede copiar la sesión ni los datos guardados de la app.
+            debuggable false
         }
         release {
             minifyEnabled false
