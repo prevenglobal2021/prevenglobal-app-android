@@ -18,6 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         nivel: [24, 34]
+        version: [nueva, main]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,6 +28,9 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
+      - name: Usar la app de main (para comparar)
+        if: matrix.version == 'main'
+        run: git fetch -q origin main && git checkout FETCH_HEAD -- android/app/src/main/java
       - run: npm install
       - run: npx cap sync android
       - run: chmod +x android/gradlew && (cd android && ./gradlew assembleDebug)
@@ -43,9 +47,9 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash scripts/probar-emulador.sh ${{ matrix.nivel }}
+          script: bash scripts/probar-emulador.sh ${{ matrix.nivel }}-${{ matrix.version }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: capturas-android-${{ matrix.nivel }}
-          path: capturas-android-${{ matrix.nivel }}
+          name: capturas-android-${{ matrix.nivel }}-${{ matrix.version }}
+          path: capturas-android-${{ matrix.nivel }}-${{ matrix.version }}

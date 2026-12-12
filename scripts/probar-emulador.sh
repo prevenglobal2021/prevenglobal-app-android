@@ -23,6 +23,8 @@ VIVA=$(cat "$SALIDA/proceso-vivo.txt" | tr -d '\r')
 AVISO=$(grep -o 'Hay que actualizar el celular' "$SALIDA/pantalla.xml" | head -1)
 TEXTOS=$(grep -o 'text="[^"]\+"' "$SALIDA/pantalla.xml" | head -12 | tr '\n' ' ')
 CAIDAS=$(grep -c "FATAL EXCEPTION" "$SALIDA/logcat.txt")
+LINEAS=$(grep -iE "Fatal signal|ANR in|prevenglobal.*(died|Died|crash|kill)|Force stopping com.prevenglobal|Killing .*prevenglobal|renderer|Capacitor.*(Loading|error|Error)|AndroidRuntime|SplashScreen|has died|onRenderProcessGone|am_proc_died|wm_on_destroy" "$SALIDA/logcat.txt" | grep -v "^--" | tail -14 | cut -c1-220 | tr '\n' '~' | tr -d '\r')
+echo "::notice title=Log Android $NIVEL::$LINEAS"
 echo "::notice title=Android $NIVEL::WebView: $WV | proceso: $VIVA | aviso: ${AVISO:-no} | caidas: $CAIDAS | pantalla: $TEXTOS"
 grep -E "FATAL|AndroidRuntime|Capacitor|chromium" "$SALIDA/logcat.txt" | tail -80 > "$SALIDA/resumen-log.txt" || true
 exit 0
