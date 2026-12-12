@@ -15,6 +15,14 @@ adb exec-out screencap -p > "$SALIDA/1-al-abrir.png"
 sleep 20
 adb exec-out screencap -p > "$SALIDA/2-despues.png"
 adb shell pidof com.prevenglobal.app > "$SALIDA/proceso-vivo.txt" || echo "LA APP SE CERRO" > "$SALIDA/proceso-vivo.txt"
+adb shell uiautomator dump /sdcard/pantalla.xml >/dev/null 2>&1; adb shell cat /sdcard/pantalla.xml > "$SALIDA/pantalla.xml" 2>/dev/null || true
 adb logcat -d > "$SALIDA/logcat.txt"
+# Resumen en texto (aparece como nota del run en GitHub)
+WV=$(grep -m1 -iE "Current WebView package" "$SALIDA/navegador-interno.txt" | tr -d '\r')
+VIVA=$(cat "$SALIDA/proceso-vivo.txt" | tr -d '\r')
+AVISO=$(grep -o 'Hay que actualizar el celular' "$SALIDA/pantalla.xml" | head -1)
+TEXTOS=$(grep -o 'text="[^"]\+"' "$SALIDA/pantalla.xml" | head -12 | tr '\n' ' ')
+CAIDAS=$(grep -c "FATAL EXCEPTION" "$SALIDA/logcat.txt")
+echo "::notice title=Android $NIVEL::WebView: $WV | proceso: $VIVA | aviso: ${AVISO:-no} | caidas: $CAIDAS | pantalla: $TEXTOS"
 grep -E "FATAL|AndroidRuntime|Capacitor|chromium" "$SALIDA/logcat.txt" | tail -80 > "$SALIDA/resumen-log.txt" || true
 exit 0
