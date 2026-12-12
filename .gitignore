@@ -15,3 +15,17 @@ android/local.properties
 .env
 .env.*
 FIRMA_*.txt
+
+# Refuerzo (revisión GitHub 2026-12-12)
+*.pfx
+*service-account*.json
+credenciales*.json
+rclone.conf
+*.gpg
+*.dump
+*.sql
+*.sqlite
+*.db
+id_rsa*
+id_ed25519*
+*.ppk
